@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Go 1.27.5 is now required.** Its standard library fixes the six advisories
+  `govulncheck` reported in 1.27.2, which failed the CI audit.
+
 ## [0.3.3] - 2026-10-17
 
 ### Fixed
