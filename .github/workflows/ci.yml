@@ -29,23 +29,21 @@ jobs:
   audit:
     uses: ./.github/workflows/vuln.yml
 
+  # The release without publishing, so packaging is proven before a tag.
+  package:
+    if: github.ref_type != 'tag'
+    uses: "tallica/workflows/.github/workflows/release-macos.yml@v1"
+    permissions:
+      contents: write # release-macos.yml's job asks for it; dry-run never publishes
+    with:
+      dry-run: true
+      files: dist/Pomodoro-*-macos.zip
+
   release:
     needs: [test, audit]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-latest
+    uses: "tallica/workflows/.github/workflows/release-macos.yml@v1"
     permissions:
       contents: write # to create the release
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # the app version comes from git describe
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
-      - run: scripts/release-notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
-      - run: make bundle
-      - run: ditto -c -k --keepParent Pomodoro.app "Pomodoro-$GITHUB_REF_NAME-macos.zip"
-      - run: gh release create "$GITHUB_REF_NAME" "Pomodoro-$GITHUB_REF_NAME-macos.zip" --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    with:
+      files: dist/Pomodoro-*-macos.zip

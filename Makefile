@@ -73,6 +73,12 @@ $(PLIST): Makefile
 	  '</dict>' \
 	  '</plist>' > "$@"
 
+.PHONY: package
+package: bundle ## Zip the signed app for a release
+	@mkdir -p dist
+	@# Extended attributes would unzip as ._ files and break the signature.
+	ditto -c -k --norsrc --noextattr --keepParent "$(BUNDLE)" "dist/$(APP)-$(VERSION)-macos.zip"
+
 .PHONY: run
 run: bundle ## Build, then launch the app
 	@pkill -x $(EXEC) 2>/dev/null || true
@@ -111,7 +117,7 @@ preview: $(BINARY) $(PLIST) $(TRAY) ## Dump the menu as JSON without opening a w
 
 .PHONY: clean
 clean: ## Remove build output
-	rm -rf "$(BUNDLE)" bin menu-preview.json
+	rm -rf "$(BUNDLE)" bin dist menu-preview.json
 
 .PHONY: help
 help: ## List targets

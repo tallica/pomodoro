@@ -22,6 +22,7 @@ make check          # gofmt check + go vet + go test — run this before calling
 make test           # tests only
 make audit          # govulncheck: vulnerabilities the code can actually reach
 make bundle         # build and ad-hoc sign Pomodoro.app
+make package        # bundle, then zip it into dist/
 make run            # bundle, kill any running instance, launch
 make install        # copy to /Applications
 make preview        # dump the entire menu to menu-preview.json without a GUI
@@ -36,11 +37,13 @@ ticker goroutine while the AppKit thread reads it, so races are real here).
 `.github/workflows/` runs on `macos-latest` only — menuet needs cgo against
 AppKit. `ci.yml` runs on master, PRs and `v*` tags: `test` (`make check`, the
 race detector, `make bundle`) and `audit` (calls `vuln.yml`, i.e. `make audit`).
-`vuln.yml` also runs weekly on its own. On a `v*` tag only, `release` waits for
-both, then builds the bundle, zips it as `Pomodoro-<tag>-macos.zip` and publishes a
-release whose notes are that version's `CHANGELOG.md` section
-(`scripts/release-notes.sh`). The tag fails to release without that section, so
-add it first.
+`vuln.yml` also runs weekly on its own. `release` and `package` call
+[tallica/workflows](https://github.com/tallica/workflows)' `release-macos.yml`,
+which runs `make package`. On a `v*` tag only, `release` waits for `test` and
+`audit`, then publishes `dist/Pomodoro-<tag>-macos.zip` in a release whose notes
+are that version's `CHANGELOG.md` section (`scripts/release-notes.sh`). The tag
+fails to release without that section, so add it first. Without a tag, `package`
+dry-runs the same build and publishes nothing.
 
 ### Seeing UI changes without a GUI
 
