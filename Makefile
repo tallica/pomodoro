@@ -3,6 +3,8 @@ EXEC        := pomodoro
 BUNDLE      := $(APP).app
 IDENTIFIER  := pl.tallica.pomodoro
 VERSION     := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+# Release archives carry the version without the tag's leading v.
+ZIP         := $(EXEC)_$(patsubst v%,%,$(VERSION))_macos.zip
 LDFLAGS     := -ldflags "-s -w -X main.version=$(VERSION)"
 
 # Ad-hoc signing by default. macOS only delivers notifications from a signed
@@ -77,7 +79,7 @@ $(PLIST): Makefile
 package: bundle ## Zip the signed app for a release
 	@mkdir -p dist
 	@# Extended attributes would unzip as ._ files and break the signature.
-	ditto -c -k --norsrc --noextattr --keepParent "$(BUNDLE)" "dist/$(APP)-$(VERSION)-macos.zip"
+	ditto -c -k --norsrc --noextattr --keepParent "$(BUNDLE)" "dist/$(ZIP)"
 
 .PHONY: run
 run: bundle ## Build, then launch the app

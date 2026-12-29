@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The release zip is now named `pomodoro_<version>_macos.zip`**, without the
+  leading "v" in the version; it was `Pomodoro-v<version>-macos.zip`.
+
 ## [0.3.4] - 2026-12-29
 
 ### Fixed

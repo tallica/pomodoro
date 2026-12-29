@@ -36,7 +36,7 @@ race detector, `make bundle`) and `audit` (calls `vuln.yml`, i.e. `make audit`).
 `vuln.yml` also runs weekly on its own. On a `v*` tag only, `release`
 waits for `test` and `audit`, then calls
 [tallica/workflows](https://github.com/tallica/workflows)' `release-macos.yml`,
-which runs `make package` and publishes `dist/Pomodoro-<tag>-macos.zip` in a
+which runs `make package` and publishes `dist/pomodoro_<version>_macos.zip` in a
 release whose notes are that version's `CHANGELOG.md` section
 (`scripts/release-notes.sh`). The tag fails to release without that section, so
 add it first.
