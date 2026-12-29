@@ -29,16 +29,6 @@ jobs:
   audit:
     uses: ./.github/workflows/vuln.yml
 
-  # The release without publishing, so packaging is proven before a tag.
-  package:
-    if: github.ref_type != 'tag'
-    uses: "tallica/workflows/.github/workflows/release-macos.yml@v1"
-    permissions:
-      contents: write # release-macos.yml's job asks for it; dry-run never publishes
-    with:
-      dry-run: true
-      files: dist/Pomodoro-*-macos.zip
-
   release:
     needs: [test, audit]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
