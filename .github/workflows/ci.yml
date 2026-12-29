@@ -36,4 +36,4 @@ jobs:
     permissions:
       contents: write # to create the release
     with:
-      files: dist/pomodoro_*_macos.zip
+      files: dist/pomodoro_*_macos_arm64.zip

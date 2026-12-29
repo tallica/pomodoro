@@ -3,8 +3,8 @@ EXEC        := pomodoro
 BUNDLE      := $(APP).app
 IDENTIFIER  := pl.tallica.pomodoro
 VERSION     := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-# Release archives carry the version without the tag's leading v.
-ZIP         := $(EXEC)_$(patsubst v%,%,$(VERSION))_macos.zip
+# The version goes without the tag's leading v; the build is for this machine's arch only.
+ZIP         := $(EXEC)_$(patsubst v%,%,$(VERSION))_macos_$(shell go env GOARCH).zip
 LDFLAGS     := -ldflags "-s -w -X main.version=$(VERSION)"
 
 # Ad-hoc signing by default. macOS only delivers notifications from a signed
