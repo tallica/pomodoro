@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-29
+
 ### Fixed
 
 - **Go 1.27.5 is now required.** Its standard library fixes the six advisories
@@ -112,7 +114,9 @@ Initial release.
 - Changing a phase length never disturbs a phase already running; it applies
   from the next one.
 
-[Unreleased]: https://github.com/tallica/pomodoro/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/tallica/pomodoro/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/tallica/pomodoro/compare/v0.3.3...v0.3.4
+[0.3.3]: https://github.com/tallica/pomodoro/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/tallica/pomodoro/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/tallica/pomodoro/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/tallica/pomodoro/compare/v0.2.0...v0.3.0
