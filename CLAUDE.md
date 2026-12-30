@@ -30,16 +30,17 @@ ticker goroutine while the AppKit thread reads it, so races are real here).
 
 ### CI and releases
 
-`.github/workflows/` runs on `macos-latest` only — menuet needs cgo against
-AppKit. `ci.yml` runs on master, PRs and `v*` tags: `test` (`make check`, the
-race detector, `make bundle`) and `audit` (calls `vuln.yml`, i.e. `make audit`).
-`vuln.yml` also runs weekly on its own. On a `v*` tag only, `release`
+`.github/workflows/` runs on `macos-26-intel` only — menuet needs cgo against
+AppKit, and arm64 runners often never start. `make package` still builds for
+Apple silicon. `ci.yml` runs on master, PRs and `v*` tags: `test` (`make check`,
+the race detector, `make bundle`) and `audit` (calls `vuln.yml`, i.e. `make
+audit`). `vuln.yml` also runs weekly on its own. On a `v*` tag only, `release`
 waits for `test` and `audit`, then calls
 [tallica/workflows](https://github.com/tallica/workflows)' `release-macos.yml`,
 which runs `make package` and publishes
-`dist/pomodoro_<version>_macos_arm64.zip` in a release whose notes are
-that version's `CHANGELOG.md` section (`scripts/release-notes.sh`). The tag
-fails to release without that section, so add it first.
+`dist/pomodoro_<version>_macos_arm64.zip` in a release whose notes are that
+version's `CHANGELOG.md` section (`scripts/release-notes.sh`). The tag fails to
+release without that section, so add it first.
 
 ### Seeing UI changes without a GUI
 

@@ -3,8 +3,10 @@ EXEC        := pomodoro
 BUNDLE      := $(APP).app
 IDENTIFIER  := pl.tallica.pomodoro
 VERSION     := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-# The version goes without the tag's leading v; the build is for this machine's arch only.
-ZIP         := $(EXEC)_$(patsubst v%,%,$(VERSION))_macos_$(shell go env GOARCH).zip
+# This machine's arch; package builds for Apple silicon on any Mac.
+ARCH        := $(shell go env GOARCH)
+# The version goes without the tag's leading v.
+ZIP          = $(EXEC)_$(patsubst v%,%,$(VERSION))_macos_$(ARCH).zip
 LDFLAGS     := -ldflags "-s -w -X main.version=$(VERSION)"
 
 # Ad-hoc signing by default. macOS only delivers notifications from a signed
@@ -39,7 +41,7 @@ bundle: $(BINARY) $(PLIST) $(ICON) $(TRAY) ## Build and sign Pomodoro.app
 
 $(BINARY): $(SOURCES) go.mod go.sum
 	@mkdir -p "$(dir $@)"
-	go build -trimpath $(LDFLAGS) -o "$@" .
+	CGO_ENABLED=1 GOARCH=$(ARCH) go build -trimpath $(LDFLAGS) -o "$@" .
 
 $(ICON):
 	@mkdir -p "$(dir $@)"
@@ -76,7 +78,10 @@ $(PLIST): Makefile
 	  '</plist>' > "$@"
 
 .PHONY: package
-package: bundle ## Zip the signed app for a release
+package: ARCH := arm64
+package: bundle ## Zip the signed Apple silicon app for a release
+	@# Fails on a binary left over from a build for another arch: make clean.
+	lipo "$(BINARY)" -verify_arch arm64
 	@mkdir -p dist
 	@# Extended attributes would unzip as ._ files and break the signature.
 	ditto -c -k --norsrc --noextattr --keepParent "$(BUNDLE)" "dist/$(ZIP)"

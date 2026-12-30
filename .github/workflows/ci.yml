@@ -2,7 +2,7 @@ name: CI
 
 # A `v*` tag runs the same checks as master and releases only if they pass.
 # macOS runners only: menuet wraps AppKit through cgo, so nothing builds
-# anywhere else.
+# anywhere else. On Intel, as arm64 runners often never start.
 on:
   push:
     branches: [master]
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -36,4 +36,5 @@ jobs:
     permissions:
       contents: write # to create the release
     with:
+      runs-on: macos-26-intel # the app is still arm64
       files: dist/pomodoro_*_macos_arm64.zip

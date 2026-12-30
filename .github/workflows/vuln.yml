@@ -14,7 +14,7 @@ permissions:
 jobs:
   govulncheck:
     # macOS, so the cgo AppKit code is part of what gets checked.
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
